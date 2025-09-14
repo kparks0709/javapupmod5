@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clifford: JavaScript Object</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #fff5f5;           /* light red background */
+      color: #2b2b2b;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    h1 {
+      color: #b22222;                /* deep red title */
+      border-bottom: 2px solid #e32636;
+      padding-bottom: 0.3em;
+      margin-bottom: 1em;
+    }
+    p {
+      background: #ffe5e5;           /* pale red text box */
+      border-left: 6px solid #b22222;
+      padding: 0.8em 1em;
+      border-radius: 6px;
+      margin: 0.8em 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Clifford: JavaScript Object</h1>
+  <p id="literal"></p>
+  <p id="constructor"></p>
+
+  <script>
+    // Object Literal
+    const myDog = {
+      name: "Clifford",
+      breed: "Giant Red Labrador mix",
+      hometown: "Birdwell Island",
+      funFact: "I'm' big enough that the entire town can always see me.",
+      mySound: "Even though I'm huge, I'm the sweetest pup'."
+    };
+
+    document.getElementById("literal").textContent =
+      `Hi, I am ${myDog.name}, a ${myDog.breed} from ${myDog.hometown}. 
+       Fun fact: ${myDog.funFact} ${myDog.mySound}`;
+
+    // Constructor Function
+    function Dog(name, breed, hometown, funFact, mySound, canTalk) {
+      this.name = name;
+      this.breed = breed;
+      this.hometown = hometown;
+      this.funFact = funFact;
+      this.mySound = mySound;
+      this.canTalk = canTalk;
+
+      this.myGreeting = function() {
+        return `Hello, my name is ${this.name} from ${this.hometown}. 
+        I am a ${this.breed}. 
+        Quick fact: ${this.funFact} 
+        ${this.mySound} 
+        Can I talk? ${this.canTalk ? "Yep, I can!" : "No, I can't."}`;
+      };
+    }
+
+    const myDogConst = new Dog(
+      "Clifford",
+      "Giant Red Labrador mix",
+      "Birdwell Island",
+      "I can carry the entire town on my back.",
+      "I like being friends with everyone.",
+      true
+    );
+
+    document.getElementById("constructor").textContent = myDogConst.myGreeting();
+  </script>
+</body>
+</html>
